@@ -127,6 +127,7 @@ class _PrivateParser(argparse.ArgumentParser):
 def _parser():
     parser = _PrivateParser(prog="paquetelupa", description="Revisa ZIP de soporte localmente, sin extraer ni enviar contenidos.")
     parser.add_argument("archive", help="archivo ZIP que quieres revisar")
+    parser.add_argument("--stdout-json", action="store_true", help="emitir el informe JSON en la salida estándar")
     parser.add_argument("--json", dest="json_path", metavar="INFORME.json", help="crear informe JSON; el destino no debe existir")
     parser.add_argument("--html", dest="html_path", metavar="INFORME.html", help="crear informe HTML local; el destino no debe existir")
     parser.add_argument("--show-paths", action="store_true", help="incluir nombres originales: pueden revelar información sensible")
@@ -165,7 +166,7 @@ def main(argv=None):
             return 0
         report = result["report"]
         write_reports(report, args.archive, args.json_path, args.html_path)
-        print(render_text(report))
+        print(json.dumps(report, ensure_ascii=True) if args.stdout_json else render_text(report))
         return {"no_findings": 0, "review": 1, "incomplete": 2}[report["status"]]
     except KeyboardInterrupt:
         print("Análisis cancelado.", file=sys.stderr)

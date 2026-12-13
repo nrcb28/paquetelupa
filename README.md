@@ -119,3 +119,7 @@ python -m unittest discover -s tests -v
 ```
 
 Las pruebas emplean datos sintéticos; no requieren credenciales reales ni acceso a servicios externos.
+
+## Integración con otros procesos
+
+`python -m paquetelupa soporte.zip --stdout-json` emite el informe por la salida estándar sin crear archivos. Conserva los códigos de salida (0 sin hallazgos, 1 revisar, 2 incompleto, 3 error). En caso de error consulta la salida de diagnóstico antes de intentar leer JSON. `--locate` sigue devolviendo únicamente la localización.
